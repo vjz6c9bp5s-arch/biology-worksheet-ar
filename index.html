@@ -1,49 +1,51 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>اختبار أحياء - الصف الثاني الثانوي</title>
-  <style>
-    :root{--bg:#eef5f0;--card:#fff;--ink:#14281f;--line:#c9dbd0;--accent:#13704a;--ok:#0f7b3f;--no:#b3261e}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif}
-    main{max-width:42rem;margin:auto;padding:16px}
-    h1{color:var(--accent);margin:.2em 0}
-    h2{color:var(--accent);margin-top:1.6em}
-    .q{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:10px 0}
-    label{display:block;padding:4px 0}
-    input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}
-    button{width:100%;font:inherit;font-weight:700;padding:12px;margin:8px 0;border-radius:10px;border:0;background:var(--accent);color:#fff;cursor:pointer}
-    button:disabled{opacity:.55;cursor:not-allowed}
-    .ok{color:var(--ok)} .no{color:var(--no)} .fb{margin-top:8px;font-weight:700}
-    #score{font-size:1.3rem;font-weight:700;text-align:center}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار أحياء 2 ث</title>
+<meta name="claude:search" content="اختبار إلكتروني في أحياء الصف الثاني الثانوي. فيه اختيار من متعدد وصح وخطأ وأكمل ومقالي، مع تصحيح ودرجة بعد التسليم.">
+<style>
+:root{--bg:#eef5f0;--card:#fff;--ink:#14281f;--line:#c9dbd0;--accent:#13704a;--ok:#0f7b3f;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1c16;--card:#172a21;--ink:#e6f2ea;--line:#2e4a3c;--accent:#5fd39b;--ok:#6ddc9a;--no:#ff8a80;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1c16;--card:#172a21;--ink:#e6f2ea;--line:#2e4a3c;--accent:#5fd39b;--ok:#6ddc9a;--no:#ff8a80;color-scheme:dark}
+*{box-sizing:border-box}
+body::after{content:"معاذ عبد العظيم حسنين";position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-35deg);white-space:nowrap;font-size:8vmin;font-weight:700;color:var(--ink);opacity:.09;pointer-events:none;z-index:5}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,"Segoe UI",Tahoma,sans-serif}
+main{max-width:40rem;margin:auto;padding:16px}
+h1{color:var(--accent);margin:.2em 0}h2{color:var(--accent);margin-top:1.6em}
+.q{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+label{display:block;padding:4px 0}
+input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:6px}
+button{width:100%;font:inherit;font-weight:700;padding:12px;margin:8px 0;border-radius:10px;border:0;background:var(--accent);color:var(--bg)}
+.ok{color:var(--ok)}.no{color:var(--no)}.fb{margin-top:8px;font-weight:600}
+#score{font-size:1.3rem;font-weight:700;text-align:center}
+</style>
 </head>
 <body>
 <main>
-  <h1>اختبار أحياء - الصف الثاني الثانوي</h1>
-  <div id="start" class="q">
-    <label>اسم الطالب
-      <input type="text" id="name" autocomplete="name">
-    </label>
-    <label><input type="checkbox" id="ready"> أنا مستعد لبدء الاختبار</label>
-    <button id="go" disabled>ابدأ الاختبار</button>
-  </div>
-  <div id="exam" hidden>
-    <p>أجب عن الأسئلة، ثم اضغط «سلّم الاختبار».</p>
-    <div id="quiz"></div>
-    <button id="send">سلّم الاختبار</button>
-    <div id="score" role="status"></div>
-    <div id="share" hidden>
-      <p>انسخ نتيجتك وإجاباتك وأرسلها لمعلمك.</p>
-      <button id="copy">انسخ إجاباتي</button>
-      <textarea id="report" rows="8" readonly hidden></textarea>
-    </div>
-    <button id="again" hidden>أعد الاختبار</button>
-  </div>
+<h1>اختبار أحياء 2 ث</h1>
+<div id="start" class="q">
+<label>اسمك<input type="text" id="name"></label>
+<label><input type="checkbox" id="oath"> اقسم اني مع معاذ ابراهيم في الفصل</label>
+<button id="go" disabled>ابدأ الاختبار</button>
+</div>
+<div id="exam" hidden>
+<p>جاوب وبعدين دوس «سلّم الاختبار».</p>
+<div id="quiz"></div>
+<button id="send">سلّم الاختبار</button>
+<div id="score" role="status"></div>
+<div id="share" hidden>
+<p>ابعت إجاباتك لمعاذ: دوس «انسخ إجاباتي» والزقها له في الشات.</p>
+<button id="copy">انسخ إجاباتي</button>
+<a id="wa" target="_blank" rel="noopener" style="color:var(--accent)">ابعت درجتك على واتساب</a>
+<textarea id="report" rows="8" readonly hidden></textarea>
+</div>
+<button id="again" hidden>أعد الاختبار</button>
+</div>
 </main>
 <script>
+// أول اختيار هو الصحيح ثم يتم خلط الترتيب
 const mc=`في الكيسيات يخرج الماء خارج الجسم عبر|السيفون الزفيري|السيفون الشهيقي|الشبكة المخاطية|الغدة الدرقية
 تستعمل شوكيات الجلد ... للتنفس|أقدامها الأنبوبية|فمها|القناة الحلقية|مصباح أرسطو
 تضم طوائف الفقاريات الأسماك والبرمائيات والزواحف و... والثدييات|الطيور|الديدان|الحشرات|الإسفنجيات
@@ -159,118 +161,38 @@ const essay=`قارن بين الأذين والبطين من حيث التعر�
 علل: الحوت من الثدييات وليس من الأسماك.|لأنه يلد ويرضع صغاره.
 قارن بين السحالي والأفاعي من حيث الأطراف.|السحالي لها أطراف، والأفاعي ليس لها أطراف.
 قارن بين الخشب واللحاء من حيث الوظيفة.|الخشب ينقل الماء والأملاح، واللحاء ينقل الغذاء.`;
-
-const rows=s=>s.split('\n').filter(Boolean).map(r=>r.split('|'));
-const mcRows=rows(mc),tfRows=rows(tf),fillRows=rows(fill),termRows=rows(term),essayRows=rows(essay);
+const rows=s=>s.split('\n').map(r=>r.split('|'));
 const Q=[
-  ...mcRows.map(([q,...options])=>{
-    const correct=options[0];
-    const shuffled=[...options].sort(()=>Math.random()-0.5);
-    return {type:'اختر الإجابة الصحيحة',q,correct,options:shuffled};
-  }),
-  ...tfRows.map(([q,v])=>({type:'صح أم خطأ',q,correct:v==='1'?'صح':'خطأ',options:['صح','خطأ']})),
-  ...fillRows.map(([q,a])=>({type:'أكمل',q,correct:a})),
-  ...termRows.map(([q,a])=>({type:'اذكر المصطلح العلمي',q,correct:a})),
-  ...essayRows.map(([q,a])=>({type:'مقالي',q,correct:a}))
-];
-
-const quiz=document.getElementById('quiz');
-const box=(tag,text,parent)=>{const el=document.createElement(tag);if(text!==undefined)el.textContent=text;parent.append(el);return el};
-function build(){
-  quiz.innerHTML='';
-  let previous='';
-  Q.forEach((item,index)=>{
-    if(item.type!==previous){box('h2',item.type,quiz);previous=item.type}
-    item.node=box('div','',quiz);item.node.className='q';
-    box('div',(index+1)+'. '+item.q,item.node);
-    if(item.options){
-      item.options.forEach(option=>{
-        const label=box('label','',item.node),radio=box('input','',label);
-        radio.type='radio';radio.name='q'+index;radio.value=option;
-        label.append(' '+option);
-      });
-    }else{
-      const field=box(item.type==='مقالي'?'textarea':'input','',item.node);
-      if(item.type!=='مقالي')field.type='text';
-      field.setAttribute('aria-label',item.q);
-    }
-  });
-}
-
-const norm=s=>s.trim()
-  .replace(/[\u064B-\u0652%٪]/g,'')
-  .replace(/[أإآ]/g,'ا')
-  .replace(/ة/g,'ه')
-  .replace(/ى/g,'ي')
-  .replace(/(^|\s)ال/g,'$1')
-  .replace(/\s+/g,' ').trim();
-
-const nameInput=document.getElementById('name');
-const ready=document.getElementById('ready');
-const go=document.getElementById('go');
-const share=document.getElementById('share');
-const report=document.getElementById('report');
-const copy=document.getElementById('copy');
-const score=document.getElementById('score');
-
-nameInput.oninput=ready.onchange=()=>go.disabled=!(nameInput.value.trim()&&ready.checked);
-go.onclick=()=>{document.getElementById('start').hidden=true;document.getElementById('exam').hidden=false;scrollTo(0,0)};
-
-document.getElementById('send').onclick=()=>{
-  let automatic=0, automaticTotal=0;
-  Q.forEach(item=>{
-    const field=item.node.querySelector(item.options?'input:checked':'input,textarea');
-    item.answer=field?field.value:'';
-    const feedback=box('div','',item.node);feedback.className='fb';
-    if(item.type==='مقالي'){
-      feedback.textContent='الإجابة النموذجية: '+item.correct;
-      const label=box('label','',item.node),checkbox=box('input','',label);
-      checkbox.type='checkbox';label.append(' إجابتي صحيحة');
-      checkbox.onchange=()=>{item.essayScore=checkbox.checked?1:0;updateScore()};
-    }else{
-      automaticTotal++;
-      const allowed=item.correct.split(',');
-      const correct=item.options
-        ?item.answer===item.correct
-        :allowed.some(answer=>norm(answer)===norm(item.answer));
-      if(correct)automatic++;
-      feedback.classList.add(correct?'ok':'no');
-      feedback.textContent=correct?'✓ إجابة صحيحة':'✗ الإجابة الصحيحة: '+item.correct.split(',')[0];
-    }
-    item.node.querySelectorAll('input:not([type=checkbox]),textarea').forEach(el=>el.disabled=true);
-  });
-  function updateScore(){
-    const essayScore=Q.reduce((sum,item)=>sum+(item.essayScore||0),0);
-    score.textContent=`درجتك الإلكترونية: ${automatic+essayScore} من ${automaticTotal+essayRows.length} (السؤال المقالي يحتاج تصحيح المعلم)`;
-  }
-  updateScore();
-  share.hidden=false;
-  document.getElementById('send').hidden=true;
-  document.getElementById('again').hidden=false;
-  score.scrollIntoView();
-};
-
-document.getElementById('again').onclick=()=>{
-  share.hidden=true;report.hidden=true;copy.textContent='انسخ إجاباتي';
-  build();score.textContent='';
-  document.getElementById('send').hidden=false;
-  document.getElementById('again').hidden=true;
-  scrollTo(0,0);
-};
-
-copy.onclick=async()=>{
-  const text=['الاسم: '+nameInput.value,score.textContent,
-    ...Q.map((item,index)=>(index+1)+') '+(item.answer||'بدون إجابة'))].join('\n');
-  try{
-    await navigator.clipboard.writeText(text);
-    copy.textContent='تم النسخ ✓';
-  }catch(error){
-    report.value=text;report.hidden=false;report.select();
-    copy.textContent='انسخ النص الظاهر';
-  }
-};
-
+...rows(mc).map(([q,...o])=>({t:'اختر الإجابة الصحيحة',q,a:o[0],o:o.sort(()=>Math.random()-.5)})),
+...rows(tf).map(([q,v])=>({t:'صح أم خطأ',q,a:v==1?'صح':'خطأ',o:['صح','خطأ']})),
+...rows(fill).map(([q,a])=>({t:'أكمل',q,a})),
+...rows(term).map(([q,a])=>({t:'اذكر المصطلح العلمي',q,a})),
+...rows(essay).map(([q,a])=>({t:'مقالي',q,a}))];
+const box=document.getElementById('quiz');
+function el(tag,text,parent){const e=document.createElement(tag);if(text)e.textContent=text;parent.append(e);return e}
+function build(){box.innerHTML='';let last,n=0;
+Q.forEach((x,i)=>{if(x.t!==last){el('h2',x.t,box);last=x.t}
+x.d=el('div','',box);x.d.className='q';el('div',++n+'. '+x.q,x.d);
+if(x.o)x.o.forEach(o=>{const l=el('label','',x.d),r=el('input','',l);r.type='radio';r.name='q'+i;r.value=o;l.append(' '+o)});
+else{const f=el(x.t==='مقالي'?'textarea':'input','',x.d);if(x.t!=='مقالي')f.type='text';f.setAttribute('aria-label',x.q)}})}
+const norm=s=>s.trim().replace(/[\u064B-\u0652%٪]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/(^|\s)ال/g,'$1').replace(/\s+/g,' ').trim();
+const send=document.getElementById('send'),again=document.getElementById('again'),score=document.getElementById('score');
+send.onclick=()=>{let got=0,total=0,mine=0;
+const tally=()=>score.textContent=`درجتك: ${got+mine} من ${total+rows(essay).length} (المقالي تصححه بنفسك)`;
+Q.forEach(x=>{const f=x.d.querySelector(x.o?'input:checked':'input,textarea'),v=f?f.value:'';x.v=v;
+const fb=el('div','',x.d);fb.className='fb';
+if(x.t==='مقالي'){fb.textContent='الإجابة النموذجية: '+x.a;const l=el('label','',x.d),c=el('input','',l);c.type='checkbox';l.append(' إجابتي صح');c.onchange=()=>{mine+=c.checked?1:-1;tally()}}
+else{total++;const ok=x.o?v===x.a:x.a.split(',').some(a=>norm(a)===norm(v));if(ok)got++;
+fb.classList.add(ok?'ok':'no');fb.textContent=ok?'✓ صح':'✗ الإجابة: '+x.a.split(',')[0]}
+x.d.querySelectorAll('input:not([type=checkbox]),textarea').forEach(e=>e.disabled=true)});
+tally();share.hidden=false;wa.href='https://wa.me/?text='+encodeURIComponent('الاسم: '+nm.value+'\n'+score.textContent);send.hidden=true;again.hidden=false;score.scrollIntoView()};
+again.onclick=()=>{share.hidden=true;report.hidden=true;copy.textContent='انسخ إجاباتي';build();score.textContent='';send.hidden=false;again.hidden=true;scrollTo(0,0)};
 build();
+const $=id=>document.getElementById(id),nm=$('name'),oath=$('oath'),go=$('go'),share=$('share'),wa=$('wa'),copy=$('copy'),report=$('report');
+nm.oninput=oath.onchange=()=>go.disabled=!(nm.value.trim()&&oath.checked);
+go.onclick=()=>{$('start').hidden=true;$('exam').hidden=false;scrollTo(0,0)};
+copy.onclick=async()=>{const t=['الاسم: '+nm.value,score.textContent,...Q.map((x,i)=>(i+1)+') '+(x.v||'بدون إجابة'))].join('\n');
+try{await navigator.clipboard.writeText(t);copy.textContent='اتنسخت ✓'}catch(e){report.value=t;report.hidden=false;report.select();copy.textContent='انسخ النص اللي تحت'}};
 </script>
 </body>
 </html>
